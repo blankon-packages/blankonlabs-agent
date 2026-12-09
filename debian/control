@@ -27,5 +27,5 @@ Description: BlankOn Labs agent for lab computers
  installs system images and reboots it as the master asks.
  .
  The program is one static file, /usr/bin/blankonlabs-agent. The master
- (blankonlabs-master) also sends this program to the lab computers to keep
- their agents up to date.
+ (the blankonlabs package) also sends this program to the lab computers to
+ keep their agents up to date.
