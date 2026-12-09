@@ -1,0 +1,31 @@
+Source: blankonlabs-agent
+Section: admin
+Priority: optional
+Maintainer: BlankOn Developers <blankon-dev@googlegroups.com>
+Uploaders: Herpiko Dwi Aguno <herpiko@gmail.com>
+Build-Depends: debhelper-compat (= 13),
+               rustup,
+               ca-certificates
+Standards-Version: 4.7.2
+Homepage: https://github.com/BlankOn/blankon-labs
+Vcs-Browser: https://github.com/blankon-packages/blankonlabs-agent
+Vcs-Git: https://github.com/blankon-packages/blankonlabs-agent.git
+Rules-Requires-Root: no
+
+Package: blankonlabs-agent
+Architecture: amd64
+Depends: ${misc:Depends},
+         btrfs-progs
+Recommends: udpcast
+Conflicts: labagent,
+           bblabsagent
+Replaces: labagent,
+          bblabsagent
+Description: BlankOn Labs agent for lab computers
+ Turns a computer into a BlankOn Labs node (blankonlabs-agent adopt), joins
+ it to the master (blankonlabs-agent enroll --pin ...), and then resets it,
+ installs system images and reboots it as the master asks.
+ .
+ The program is one static file, /usr/bin/blankonlabs-agent. The master
+ (blankonlabs-master) also sends this program to the lab computers to keep
+ their agents up to date.

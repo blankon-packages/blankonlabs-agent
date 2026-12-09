@@ -1,0 +1,3 @@
+# The package repo holds only debian/; irgsh builds the orig tarball from
+# https://github.com/BlankOn/blankon-labs. Leave out what a local build makes.
+extend-diff-ignore = "^(target/|debian/(rustup|cargo)/)"

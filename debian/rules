@@ -1,0 +1,38 @@
+#!/usr/bin/make -f
+
+# The agent is a static musl program, so the same file runs on every lab
+# computer whatever its system (the master sends it to them). Debian's Rust
+# has no musl standard library, so a pinned toolchain with the musl target is
+# fetched with rustup. This, and cargo fetching the crates, needs network
+# access at build time (irgsh's builder has it).
+RUST_TOOLCHAIN := 1.95.0
+MUSL := x86_64-unknown-linux-musl
+
+# Toolchain, crate downloads and build output stay inside the build tree.
+export RUSTUP_HOME := $(CURDIR)/debian/rustup
+export CARGO_HOME := $(CURDIR)/debian/cargo
+export CARGO_TARGET_DIR := $(CURDIR)/target
+CARGO := rustup run $(RUST_TOOLCHAIN) cargo
+
+%:
+	dh $@
+
+override_dh_auto_configure:
+	rustup toolchain install $(RUST_TOOLCHAIN) --profile minimal --target $(MUSL) --no-self-update
+
+override_dh_auto_build:
+	$(CARGO) build --release --locked -p blankonlabs-agent --target $(MUSL)
+
+# Upstream runs the tests (make test); some need root, btrfs or QEMU, which
+# the build chroot doesn't have.
+override_dh_auto_test:
+
+override_dh_auto_install:
+	install -D -m 0755 target/$(MUSL)/release/blankonlabs-agent \
+		debian/blankonlabs-agent/usr/bin/blankonlabs-agent
+
+# Static, built with LTO and no debug info: nothing for dwz.
+override_dh_dwz:
+
+override_dh_auto_clean:
+	rm -rf debian/rustup debian/cargo target
