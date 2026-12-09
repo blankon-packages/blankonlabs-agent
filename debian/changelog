@@ -1,3 +1,11 @@
+blankonlabs-agent (0.1.0~git202612100152.71d95e3-1) unstable; urgency=medium
+
+  * New upstream snapshot, blankon-labs 71d95e3.
+  * Drop the move from the old names (labagent, bblabsagent): no more
+    Conflicts/Replaces, nor handling in postinst.
+
+ -- Herpiko Dwi Aguno <herpiko@gmail.com>  Thu, 10 Dec 2026 01:52:14 +0700
+
 blankonlabs-agent (0.1.0~git202612100139.da96d27-1) unstable; urgency=medium
 
   * New upstream snapshot, blankon-labs da96d27.
